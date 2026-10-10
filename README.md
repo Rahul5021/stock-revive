@@ -31,6 +31,43 @@ family's footwear business in Nepal.
 - Suggested review actions based on stock age, inactivity and
   the number of sizes remaining
 
+
+## Application Screenshots
+
+### 1. Inventory Overview
+
+<img src="screenshots/overview.png" alt="Stock Revive inventory overview showing stock metrics and flagged items" width="850">
+
+The overview provides a snapshot of footwear inventory, highlighting styles and pairs requiring attention alongside their associated purchase costs.
+
+Adjustable rules help shop owners identify stock for manual review based on age, inactivity and remaining sizes.
+
+### 2. Size-Level Stock Alerts
+
+<img src="screenshots/size-alerts.png" alt="Size-level inventory alerts with suggested review actions" width="850">
+
+Footwear inventory requires analysis beyond the product level. Individual sizes can remain unsold even when other sizes of the same style continue selling.
+
+Stock Revive flags inactive style-size combinations and suggests review actions. This helps uncover inventory issues that broader style-level monitoring may miss.
+
+### 3. Sales Analytics
+
+<img src="screenshots/sales-analytics.png" alt="Sales analytics dashboard showing revenue and gross profit trends" width="850">
+
+The sales dashboard summarises pairs sold, revenue, cost of goods sold and gross profit.
+
+Date filters and visualisations make it easier to explore transaction patterns and understand sales performance.
+
+### 4. Record a Sale
+
+<img src="screenshots/record-sale.png" alt="Sale recording form with stock availability and selling price" width="850">
+
+Users can record transactions directly in the application.
+
+Each valid sale updates the SQLite sales records and available inventory in a single database transaction, helping maintain data consistency.
+
+**Note:** All screenshots use synthetic demonstration data. The alerts support stock-review decisions; they are not validated predictions of future demand or confirmed dead stock.
+
 ## Data
 
 The demo uses reproducible synthetic data for 50 footwear styles,
@@ -72,7 +109,7 @@ discount decisions or validated recommendations.
 
 Requires Python with Streamlit and Pandas installed.
 
-    python -m pip install streamlit pandas
+    python -m pip install -r requirements.txt
     python generate_data.py
     python database.py
     python -m streamlit run app.py
@@ -108,7 +145,7 @@ does not reset an existing database.
 
 ## Run tests
 
-    ```python -m unittest discover -v```
+    python -m unittest discover -v
 
 Tests use temporary databases and do not modify the demo database.
 
